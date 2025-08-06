@@ -1,0 +1,95 @@
+name: vibebuy
+description: "A new Flutter project."
+# Prevent accidental publishing to pub.dev.
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Localization
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.1 # Version may vary, check pub.dev for latest
+
+  # Firebase
+  firebase_core: ^3.15.1
+  cloud_firestore: ^5.6.11
+  firebase_auth: ^5.6.2
+  google_sign_in: ^6.2.0
+  flutter_facebook_auth: ^6.1.2
+
+  # State Management
+  flutter_bloc: ^9.1.0
+
+  # Dependency Injection
+  get_it: ^8.0.3
+
+  # Routing
+  go_router: ^16.0.0
+
+  # Utilities
+  cached_network_image: ^3.3.1
+  shared_preferences: ^2.2.2
+  connectivity_plus: ^6.1.4
+  equatable: ^2.0.5
+  dartz: ^0.10.1
+
+  # Icons
+  cupertino_icons: ^1.0.6
+  firebase_messaging: ^15.2.9
+  rename: ^3.1.0
+  bloc: ^9.0.0
+  image_picker: ^1.1.2
+  firebase_storage: ^12.4.9
+  hydrated_bloc: ^10.0.0
+  path_provider: ^2.1.5
+  http: ^1.4.0
+  internet_connection_checker: ^3.0.1
+  firebase_app_check: ^0.3.2
+  uuid: ^4.5.1
+  collection: ^1.19.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Linting
+  flutter_lints: ^6.0.0
+
+  # App Icon Generation
+  flutter_launcher_icons: ^0.14.4
+
+# Configuration for flutter_launcher_icons
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icons/vibebuy_logo.png" # Example path, replace with your actual icon path
+  min_sdk_android: 21 # optional
+
+flutter:
+  uses-material-design: true
+
+  # To generate the AppLocalizations class from the .arb files
+  generate: true
+
+  # Enable assets paths
+  assets:
+    - assets/icons/facebook_icon_logo.png
+    - assets/icons/google_icon_logo.png
+    - assets/icons/phone_icon_logo.png
+  #   - assets/icons/
+  #   - assets/fonts/
+
+  # Example of declaring fonts from assetss
+  # fonts:
+  #   - family: Poppins
+  #     fonts:
+  #       - asset: assets/fonts/Poppins-Regular.ttf
+  #       - asset: assets/fonts/Poppins-Bold.ttf
+  #         weight: 700

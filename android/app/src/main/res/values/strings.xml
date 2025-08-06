@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Name (This was missing) -->
+    <string name="app_name">VibeBuy</string>
+
+    <!-- Facebook Login Credentials -->
+    <string name="facebook_app_id">1505361970832630</string>
+    <string name="fb_login_protocol_scheme">fb1505361970832630</string>
+    <string name="facebook_client_token">a4cfb12bb091f401882ae2863bc62a66</string>
+</resources>

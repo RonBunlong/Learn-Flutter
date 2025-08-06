@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "92266260243",
+    "project_id": "vibebuy-2025",
+    "storage_bucket": "vibebuy-2025.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:92266260243:android:7d47e3fb9c024a93249ce6",
+        "android_client_info": {
+          "package_name": "com.example.vibebuy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "92266260243-aeeisefh6tlueaj6ulf04hrh4h2t7n3b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyShcar62GRdpzcbpHmEeVMzxDw_eNt7Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "92266260243-aeeisefh6tlueaj6ulf04hrh4h2t7n3b.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "92266260243-svthr4g3t9omlkjdul3kat11pcbr59g3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.vibebuy"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

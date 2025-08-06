@@ -1,0 +1,20 @@
+# This file configures the Flutter internationalization tool.
+
+# The ARB file that contains the template messages.
+# All other ARB files must contain the same keys.
+template-arb-file: app_en.arb
+
+# The Dart file that will be generated with the AppLocalizations class.
+output-localization-file: app_localizations.dart
+
+# Optional: The class name for the generated localizations.
+# Defaults to AppLocalizations.
+# output-class: AppLocalizations
+
+# Optional: The directory where the ARB files are located.
+# Defaults to the lib/l10n directory.
+arb-dir: lib/l10n
+
+# Optional: Whether to use deferred loading for the localizations.
+# This can improve app startup time.
+use-deferred-loading: false
