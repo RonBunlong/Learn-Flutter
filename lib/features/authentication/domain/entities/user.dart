@@ -5,7 +5,7 @@ class UserEntity extends Equatable {
   final String email;
   final String username;
   final String createdAt;
-  final String? photoUrl; // Made nullable for flexibility
+  final String? photoUrl;
 
   const UserEntity({
     required this.id,
@@ -16,7 +16,7 @@ class UserEntity extends Equatable {
   });
 
   /// Represents an unauthenticated user.
-  static const empty = UserEntity(id: '', email: '', username: '', createdAt: '');
+  static const empty = UserEntity(id: '', email: '',username: '', createdAt: '');
 
   @override
   List<Object?> get props => [id, email, username, photoUrl];

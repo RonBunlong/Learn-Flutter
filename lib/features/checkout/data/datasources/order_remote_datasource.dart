@@ -25,7 +25,7 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
         shippingCost: order.shippingCost,
         total: order.total,
         status: order.status,
-        createdAt: order.createdAt,
+        createdAt: order.createdAt, paymentMethod: '', isPaid: false,
       );
 
       await docRef.set(finalOrder.toMap());

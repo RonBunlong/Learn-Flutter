@@ -99,7 +99,7 @@ class AppLocalizationsKm extends AppLocalizations {
   String get loginSuccessful => 'ការចូលជោគជ័យ!';
 
   @override
-  String get signupSuccessful => 'ការចុះឈ្មោះជោគជ័យ! សូម​ចូល​គណនី។';
+  String get signupSuccessful => 'ការចុះឈ្មោះជោគជ័យ!';
 
   @override
   String get genericError => 'មានបញ្ហាអ្វីមួយ។ សូម​ព្យាយាម​ម្តង​ទៀត។';

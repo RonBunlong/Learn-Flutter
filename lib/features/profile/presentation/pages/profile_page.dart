@@ -19,7 +19,7 @@ class ProfilePage extends StatelessWidget {
 
     return Scaffold(
       // Use a background color from the theme for consistency
-      backgroundColor: theme.colorScheme.surfaceVariant.withOpacity(0.3),
+      backgroundColor: theme.colorScheme.surfaceContainerHighest.withOpacity(0.3),
       appBar: AppBar(
         title: Text(l10n.profile),
         backgroundColor: theme.colorScheme.surface,

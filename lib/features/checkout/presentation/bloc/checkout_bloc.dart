@@ -1,22 +1,20 @@
 import 'package:bloc/bloc.dart';
 import 'package:vibebuy/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:vibebuy/features/authentication/presentation/bloc/auth_state.dart';
+import 'package:vibebuy/features/cart/domain/entities/cart_item.dart';
 import 'package:vibebuy/features/checkout/domain/usecases/place_order_usecase.dart';
 import 'package:vibebuy/features/checkout/presentation/bloc/checkout_event.dart';
 import 'package:vibebuy/features/checkout/presentation/bloc/checkout_state.dart';
 
-// part 'checkout_event.dart';
-// part 'checkout_state.dart';
-
 class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
   final PlaceOrderUseCase _placeOrderUseCase;
-  final AuthBloc _authBloc; // THE FIX: Add a dependency on AuthBloc
+  final AuthBloc authBloc;
 
   CheckoutBloc({
     required PlaceOrderUseCase placeOrderUseCase,
-    required AuthBloc authBloc, // THE FIX: Accept the AuthBloc
+    required AuthBloc authBloc,
   })  : _placeOrderUseCase = placeOrderUseCase,
-        _authBloc = authBloc,
+        authBloc = authBloc,
         super(CheckoutInitial()) {
     on<CheckoutStarted>(_onCheckoutStarted);
     on<ShippingAddressSelected>(_onShippingAddressSelected);
@@ -27,7 +25,8 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
     emit(CheckoutInProgress(items: event.items));
   }
 
-  void _onShippingAddressSelected(ShippingAddressSelected event, Emitter<CheckoutState> emit) {
+  void _onShippingAddressSelected(
+      ShippingAddressSelected event, Emitter<CheckoutState> emit) {
     if (state is CheckoutInProgress) {
       final currentState = state as CheckoutInProgress;
       emit(CheckoutInProgress(
@@ -37,40 +36,53 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
     }
   }
 
-  Future<void> _onOrderPlaced(OrderPlaced event, Emitter<CheckoutState> emit) async {
-    if (state is CheckoutInProgress) {
-      final currentState = state as CheckoutInProgress;
-      final authState = _authBloc.state; // Get the current authentication state
-
-      if (authState is! AuthAuthenticated) {
-        emit(const CheckoutFailure(message: 'User is not authenticated.'));
-        return;
-      }
-      
-      final selectedAddress = currentState.selectedAddress;
-      if (selectedAddress == null) {
-        emit(const CheckoutFailure(message: 'Please select a shipping address.'));
-        emit(currentState); 
+  Future<void> _onOrderPlaced(
+      OrderPlaced event, Emitter<CheckoutState> emit) async {
+    final currentState = state;
+    if (currentState is CheckoutInProgress) {
+      if (currentState.selectedAddress == null) {
+        emit(const CheckoutFailure(message: "Please select a shipping address"));
         return;
       }
 
       emit(CheckoutLoading());
 
-      // THE FIX: Use the real user ID from the authenticated state
-      final realUserId = authState.user.id;
+      // 1. Calculate Totals
+      final subtotal = _calculateSubtotal(currentState.items);
+      const shippingCost = 2.00;
+      final total = subtotal + shippingCost;
 
-      final result = await _placeOrderUseCase(
-        PlaceOrderParams(
-          userId: realUserId,
-          items: currentState.items,
-          shippingAddress: selectedAddress,
-        ),
+      // 2. Get Real User ID safely
+      final authState = authBloc.state;
+      final userId = authState is AuthAuthenticated ? authState.user.id : '';
+
+      if (userId.isEmpty) {
+        emit(const CheckoutFailure(message: "User not authenticated"));
+        return;
+      }
+
+      // 3. Create Params directly (FIXED CRASH HERE)
+      // We do NOT create OrderEntity here; we let the repository do that.
+      final params = PlaceOrderParams(
+        userId: userId,
+        items: currentState.items,
+        shippingAddress: currentState.selectedAddress!,
+        paymentMethod: event.paymentMethod,
+        isPaid: event.paymentMethod == 'KHQR',
+        totalAmount: total,
       );
+
+      // 4. Call UseCase with the correct params object
+      final result = await _placeOrderUseCase(params);
 
       result.fold(
         (failure) => emit(CheckoutFailure(message: failure.message)),
-        (order) => emit(CheckoutSuccess(order: order)),
+        (successOrder) => emit(CheckoutSuccess(order: successOrder)),
       );
     }
+  }
+
+  double _calculateSubtotal(List<CartItemEntity> items) {
+    return items.fold(0, (sum, item) => sum + (item.product.price * item.quantity));
   }
 }

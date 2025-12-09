@@ -14,7 +14,15 @@
       },
       "oauth_client": [
         {
-          "client_id": "92266260243-aeeisefh6tlueaj6ulf04hrh4h2t7n3b.apps.googleusercontent.com",
+          "client_id": "92266260243-c4ekbb4e9meq15i8caso432utksbhrc7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.vibebuy",
+            "certificate_hash": "59d1af63e5320a7b2926fb40a9bbc06e01154abe"
+          }
+        },
+        {
+          "client_id": "92266260243-bo78pdptccmosiq6vkjsuitlh0056v4q.apps.googleusercontent.com",
           "client_type": 3
         }
       ],

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibebuy/core/app_router/app_routes.dart';
 import 'package:vibebuy/features/authentication/domain/entities/user.dart';
@@ -92,7 +93,7 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutes.search,
-          builder: (_, __) => const SearchPage(),
+          builder: (context, state) => const SearchPage(),
         ),
         GoRoute(
           path: '/product-detail/:id',
@@ -135,8 +136,21 @@ class AppRouter {
         GoRoute(
           path: AppRoutes.addEditAddress,
           builder: (context, state) {
-            final address = state.extra as AddressEntity?;
-            return AddEditAddressPage(address: address);
+            AddressEntity? addressToEdit;
+            LatLng? mapLocation;
+
+            // Check what type of data was passed
+            if (state.extra is AddressEntity) {
+              addressToEdit = state.extra as AddressEntity;
+            } else if (state.extra is LatLng) {
+              mapLocation = state.extra as LatLng;
+            }
+
+            return AddEditAddressPage(
+              address: addressToEdit,
+              initialLocation:
+                  mapLocation, // You need to add this param to your page
+            );
           },
         ),
         GoRoute(
@@ -169,6 +183,7 @@ class AppRouter {
 
         final authState = authBloc.state;
         final isAuthenticated = authState is AuthAuthenticated;
+        final isGuest = authState is AuthGuest;
 
         final isAuthPage =
             location == AppRoutes.login || location == AppRoutes.signup;
@@ -177,10 +192,27 @@ class AppRouter {
 
         final isOnboarding = location == AppRoutes.onboarding;
 
+        final protectedRoutes = [
+          '/profile',
+          '/checkout',
+          '/order-history',
+          '/shipping-address'
+        ];
+
         // Show onboarding only once
 
         if (!seenOnboarding && !isOnboarding && !isSplash) {
           return AppRoutes.onboarding;
+        }
+
+        if (isGuest) {
+          if (isAuthPage || isSplash || isOnboarding) {
+            return AppRoutes.home;
+          }
+          if (protectedRoutes.contains(location)) {
+            return AppRoutes.login;
+          }
+          return null;
         }
 
         if (isAuthenticated) {
@@ -201,7 +233,6 @@ class AppRouter {
   }
 }
 
-/// Listens to AuthBloc state changes to refresh GoRouter
 class _GoRouterRefreshStream extends ChangeNotifier {
   late final StreamSubscription _subscription;
 

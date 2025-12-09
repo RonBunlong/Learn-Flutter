@@ -99,7 +99,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginSuccessful => '登录成功！';
 
   @override
-  String get signupSuccessful => '注册成功！请登录。';
+  String get signupSuccessful => '注册成功!';
 
   @override
   String get genericError => '出错了，请重试。';

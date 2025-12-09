@@ -60,3 +60,5 @@ class AuthOtpSent extends AuthState {
   @override
   List<Object> get props => [verificationId, phoneNumber];
 }
+
+class AuthGuest extends AuthState {}

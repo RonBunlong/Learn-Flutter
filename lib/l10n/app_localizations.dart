@@ -283,7 +283,7 @@ abstract class AppLocalizations {
   /// No description provided for @signupSuccessful.
   ///
   /// In en, this message translates to:
-  /// **'Signup Successful! Please log in.'**
+  /// **'Signup Successful!'**
   String get signupSuccessful;
 
   /// No description provided for @genericError.

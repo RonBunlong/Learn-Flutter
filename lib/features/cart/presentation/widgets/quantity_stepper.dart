@@ -17,7 +17,7 @@ class QuantityStepper extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         // Use a neutral color from the theme that works in light/dark mode.
-        color: Theme.of(context).colorScheme.surfaceVariant,
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(

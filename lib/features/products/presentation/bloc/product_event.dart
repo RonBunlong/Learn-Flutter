@@ -17,17 +17,11 @@ class GetAllProductsRequested extends ProductEvent {}
 /// Event to search for products based on a query string.
 class SearchProductsRequested extends ProductEvent {
   final String query;
-  const SearchProductsRequested(this.query);
+  const SearchProductsRequested(this.query,);
   @override
   List<Object> get props => [query];
 }
 
-// class SearchProductsRequested extends ProductEvent {
-//   final String query;
-//   const SearchProductsRequested(this.query);
-//   @override
-//   List<Object> get props => [query];
-// }
 
 /// Event to filter products by a specific category ID.
 class FilterProductsByCategory extends ProductEvent {

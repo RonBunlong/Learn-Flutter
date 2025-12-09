@@ -32,4 +32,11 @@ class ShippingAddressSelected extends CheckoutEvent {
   List<Object> get props => [address];
 }
 
-class OrderPlaced extends CheckoutEvent {}
+class OrderPlaced extends CheckoutEvent {
+  final String paymentMethod;
+
+  const OrderPlaced({required this.paymentMethod});
+
+  @override
+  List<Object> get props => [paymentMethod];
+}

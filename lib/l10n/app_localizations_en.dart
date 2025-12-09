@@ -99,7 +99,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginSuccessful => 'Login Successful!';
 
   @override
-  String get signupSuccessful => 'Signup Successful! Please log in.';
+  String get signupSuccessful => 'Signup Successful!';
 
   @override
   String get genericError => 'Something went wrong. Please try again.';

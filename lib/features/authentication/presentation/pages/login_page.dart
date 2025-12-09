@@ -30,6 +30,8 @@ class _LoginPageState extends State<LoginPage> {
 
   void _submit() {
     if (_formKey.currentState!.validate()) {
+      print(
+          "Flutter Sending: ${_emailController.text} / ${_passwordController.text}");
       context.read<AuthBloc>().add(
             SignInRequested(
               email: _emailController.text.trim(),
@@ -102,7 +104,8 @@ class _LoginPageState extends State<LoginPage> {
                         Spacer(),
                         TextButton(
                           onPressed: () => context.push(AppRoutes.signup),
-                          child: Text('${l10n.dontHaveAnAccount} ${l10n.signup}'),
+                          child:
+                              Text('${l10n.dontHaveAnAccount} ${l10n.signup}'),
                         ),
                       ],
                     ),
@@ -132,22 +135,28 @@ class _LoginPageState extends State<LoginPage> {
                         GestureDetector(
                           onTap: () {
                             // Dispatch Facebook login event
-                            context.read<AuthBloc>().add(SignInWithFacebookRequested());
+                            context
+                                .read<AuthBloc>()
+                                .add(SignInWithFacebookRequested());
                           },
                           child: CircleAvatar(
                             radius: AppDimensions.iconSizeLarge,
-                            backgroundImage: const AssetImage('assets/icons/facebook_icon_logo.png'),
+                            backgroundImage: const AssetImage(
+                                'assets/icons/facebook_icon_logo.png'),
                           ),
                         ),
                         AppDimensions.horizontalSpaceXLarge,
                         GestureDetector(
                           onTap: () {
                             // Dispatch Google login event
-                            context.read<AuthBloc>().add(SignInWithGoogleRequested());
+                            context
+                                .read<AuthBloc>()
+                                .add(SignInWithGoogleRequested());
                           },
                           child: CircleAvatar(
                             radius: AppDimensions.iconSizeLarge,
-                            backgroundImage: const AssetImage('assets/icons/google_icon_logo.png'),
+                            backgroundImage: const AssetImage(
+                                'assets/icons/google_icon_logo.png'),
                             backgroundColor: Colors.transparent,
                           ),
                         ),
@@ -160,11 +169,22 @@ class _LoginPageState extends State<LoginPage> {
                           },
                           child: CircleAvatar(
                             radius: AppDimensions.iconSizeLarge,
-                            backgroundImage: const AssetImage('assets/icons/phone_icon_logo.png'),
+                            backgroundImage: const AssetImage(
+                                'assets/icons/phone_icon_logo.png'),
                           ),
                         ),
                       ],
                     ),
+                    SizedBox(
+                      height: 30,
+                    ),
+                    TextButton(
+                      child: const Text('Continue as Guest'),
+                      onPressed: () {
+                        // Add the new event
+                        context.read<AuthBloc>().add(SkipLoginRequested());
+                      },
+                    )
                   ],
                 ),
               ),

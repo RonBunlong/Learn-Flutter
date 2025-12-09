@@ -117,3 +117,5 @@ class AuthStatusChecked extends AuthEvent {
 class ResetAuthState extends AuthEvent {
   const ResetAuthState();
 }
+
+class SkipLoginRequested extends AuthEvent {}

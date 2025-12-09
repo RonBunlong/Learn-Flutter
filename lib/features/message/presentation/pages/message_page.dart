@@ -56,7 +56,7 @@ class MessagePage extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: theme.colorScheme.surfaceVariant.withOpacity(0.3),
+      backgroundColor: theme.colorScheme.surfaceContainerHighest.withOpacity(0.3),
       appBar: AppBar(
         title: Text(l10n.message),
         centerTitle: true,

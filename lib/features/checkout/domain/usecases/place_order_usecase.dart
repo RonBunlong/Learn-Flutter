@@ -7,7 +7,6 @@ import 'package:vibebuy/features/checkout/domain/entities/address.dart';
 import 'package:vibebuy/features/checkout/domain/entities/order.dart';
 import 'package:vibebuy/features/checkout/domain/repositories/checkout_repository.dart';
 
-/// Use case for placing a new order.
 class PlaceOrderUseCase implements UseCase<OrderEntity, PlaceOrderParams> {
   final CheckoutRepository repository;
 
@@ -27,13 +26,20 @@ class PlaceOrderParams extends Equatable {
   final String userId;
   final List<CartItemEntity> items;
   final AddressEntity shippingAddress;
+  final String paymentMethod;
+  final bool isPaid;
+  final double totalAmount;
 
   const PlaceOrderParams({
     required this.userId,
     required this.items,
     required this.shippingAddress,
+    required this.paymentMethod,
+    required this.isPaid,
+    required this.totalAmount,
   });
 
   @override
-  List<Object?> get props => [userId, items, shippingAddress];
+  List<Object?> get props =>
+      [userId, items, shippingAddress, paymentMethod, isPaid, totalAmount];
 }

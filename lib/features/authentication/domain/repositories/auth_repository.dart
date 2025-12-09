@@ -30,4 +30,3 @@ abstract class AuthRepository {
 
   Future<Either<Failure, UserEntity>> verifyOtp({required String verificationId, required String smsCode});
 }
-

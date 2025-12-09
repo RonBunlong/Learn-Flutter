@@ -4,7 +4,7 @@ import 'package:vibebuy/core/errors/failures.dart';
 import 'package:vibebuy/core/network/network_info.dart';
 import 'package:vibebuy/features/authentication/data/datasources/auth_local_datasource.dart';
 import 'package:vibebuy/features/authentication/data/datasources/auth_remote_datasource.dart';
-import 'package:vibebuy/features/authentication/data/models/user_model.dart';
+import 'package:vibebuy/features/authentication/data/models/user_model.dart' show UserModel;
 import 'package:vibebuy/features/authentication/domain/entities/user.dart';
 import 'package:vibebuy/features/authentication/domain/repositories/auth_repository.dart';
 
@@ -45,7 +45,7 @@ class AuthRepositoryImpl implements AuthRepository {
     if (await networkInfo.isConnected) {
       try {
         await call();
-        await localDataSource.clearUserToken(); // Clear token on sign out
+        await localDataSource.clearUserToken();
         return const Right(null);
       } on AuthException catch (e) {
         return Left(AuthFailure(e.message));

@@ -13,8 +13,7 @@ class SignInUseCase implements UseCase<UserEntity, SignInParams> {
 
   @override
   Future<Either<Failure, UserEntity>> call(SignInParams params) async {
-    return await repository.signInWithEmailAndPassword(
-      params.password,
+    return await repository.signInWithEmailAndPassword(params.password,
       params.password,
     );
   }
@@ -29,8 +28,8 @@ class SignInWithEmailAndPasswordUseCase
 
   @override
   Future<Either<Failure, UserEntity>> call(SignInParams params) async {
-    return await repository.signInWithEmailAndPassword(
-        params.email, params.password,
+    return await repository.signInWithEmailAndPassword(params.password,
+      params.password,
     );
   }
 }

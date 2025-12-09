@@ -15,6 +15,8 @@ class OrderEntity extends Equatable {
   final double total;
   final String status;
   final DateTime createdAt;
+  final String paymentMethod;
+  final bool isPaid;
 
   const OrderEntity({
     required this.id,
@@ -26,8 +28,22 @@ class OrderEntity extends Equatable {
     required this.total,
     required this.status,
     required this.createdAt,
+    required this.paymentMethod,
+    required this.isPaid,
   });
 
   @override
-  List<Object?> get props => [id, userId, items, shippingAddress, subtotal, shippingCost, total, status, createdAt];
+  List<Object?> get props => [
+        id,
+        userId,
+        items,
+        shippingAddress,
+        subtotal,
+        shippingCost,
+        total,
+        status,
+        createdAt,
+        paymentMethod,
+        isPaid,
+      ];
 }

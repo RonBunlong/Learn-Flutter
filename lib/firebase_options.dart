@@ -3,7 +3,17 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
-    
+
+/// Default [FirebaseOptions] for use with your Firebase apps.
+///
+/// Example:
+/// ```dart
+/// import 'firebase_options.dart';
+/// // ...
+/// await Firebase.initializeApp(
+///   options: DefaultFirebaseOptions.currentPlatform,
+/// );
+/// ```
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
@@ -54,6 +64,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '92266260243',
     projectId: 'vibebuy-2025',
     storageBucket: 'vibebuy-2025.firebasestorage.app',
+    androidClientId: '92266260243-ju3a7qupdbs200mtts78gluh1uabklrk.apps.googleusercontent.com',
     iosClientId: '92266260243-svthr4g3t9omlkjdul3kat11pcbr59g3.apps.googleusercontent.com',
     iosBundleId: 'com.example.vibebuy',
   );
@@ -64,6 +75,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '92266260243',
     projectId: 'vibebuy-2025',
     storageBucket: 'vibebuy-2025.firebasestorage.app',
+    androidClientId: '92266260243-ju3a7qupdbs200mtts78gluh1uabklrk.apps.googleusercontent.com',
     iosClientId: '92266260243-svthr4g3t9omlkjdul3kat11pcbr59g3.apps.googleusercontent.com',
     iosBundleId: 'com.example.vibebuy',
   );

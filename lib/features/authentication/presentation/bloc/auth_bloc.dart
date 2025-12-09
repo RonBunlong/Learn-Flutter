@@ -47,6 +47,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<SignOutRequested>(_onSignOutRequested);
     on<AuthStatusChecked>(_onAuthStatusChecked);
     on<ResetAuthState>((event, emit) => emit(const AuthInitial()));
+    on<SkipLoginRequested>(_onSkipLoginRequested);
 
 
     authRepository.authStateChanges.listen((user) {
@@ -170,5 +171,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       (failure) => emit(const AuthUnauthenticated()),
       (user) => emit(AuthAuthenticated(user: user)),
     );
+  }
+
+  Future<void> _onSkipLoginRequested(
+    SkipLoginRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthGuest());
   }
 }

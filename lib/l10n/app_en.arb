@@ -33,7 +33,7 @@
   "subtotal": "Subtotal",
   "total": "Total",
   "loginSuccessful": "Login Successful!",
-  "signupSuccessful": "Signup Successful! Please log in.",
+  "signupSuccessful": "Signup Successful!",
   "genericError": "Something went wrong. Please try again.",
   "cartIsEmpty": "Your cart is empty.",
   "products": "Products",

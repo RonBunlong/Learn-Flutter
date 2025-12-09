@@ -39,7 +39,7 @@ class _CartPageState extends State<CartPage> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: theme.colorScheme.background,
+      backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
         title: Text(l10n.cart),
         backgroundColor: theme.colorScheme.surface,
@@ -137,7 +137,7 @@ class _CartPageState extends State<CartPage> {
                                     width: double.infinity,
                                     padding: const EdgeInsets.symmetric(horizontal: AppDimensions.p16, vertical: AppDimensions.p12),
                                     margin: const EdgeInsets.only(top: AppDimensions.p8),
-                                    color: theme.colorScheme.surfaceVariant.withOpacity(0.3),
+                                    color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.3),
                                     child: Text(
                                       productName,
                                       style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
@@ -158,7 +158,7 @@ class _CartPageState extends State<CartPage> {
                                       onLongPress: () => _showDeleteItemDialog(context, item),
                                       userId: authState.user.id,
                                     );
-                                  }).toList(),
+                                  }),
                                 ],
                               );
                             }),

@@ -11,30 +11,30 @@ abstract class AppExceptions implements Exception {
 
 /// Exception thrown when there's an issue with a remote data source (e.g., API call).
 class ServerException extends AppExceptions {
-  const ServerException(String message) : super(message);
+  const ServerException(super.message);
 }
 
 /// Exception thrown when there's an issue with a local data source (e.g., shared preferences, database).
 class CacheException extends AppExceptions {
-  const CacheException(String message) : super(message);
+  const CacheException(super.message);
 }
 
 /// Exception thrown for authentication-related errors.
 class AuthException extends AppExceptions {
-  const AuthException(String message) : super(message);
+  const AuthException(super.message);
 }
 
 /// Exception thrown when the device has no internet connection.
 class NoInternetException extends AppExceptions {
-  const NoInternetException(String message) : super(message);
+  const NoInternetException(super.message);
 }
 
 /// Exception thrown for invalid input data.
 class InvalidInputException extends AppExceptions {
-  const InvalidInputException(String message) : super(message);
+  const InvalidInputException(super.message);
 }
 
 /// Exception thrown for unexpected or unknown errors.
 class UnknownException extends AppExceptions {
-  const UnknownException(String message) : super(message);
+  const UnknownException(super.message);
 }

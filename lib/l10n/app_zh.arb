@@ -30,7 +30,7 @@
   "subtotal": "小计",
   "total": "总计",
   "loginSuccessful": "登录成功！",
-  "signupSuccessful": "注册成功！请登录。",
+  "signupSuccessful": "注册成功!",
   "genericError": "出错了，请重试。",
   "cartIsEmpty": "您的购物车是空的。",
   "products": "产品",

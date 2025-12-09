@@ -17,12 +17,10 @@ class AppTheme {
       primary: AppColors.primary,
       secondary: AppColors.primary,
       error: AppColors.error,
-      background: AppColors.backgroundLight,
       surface: AppColors.surfaceLight,
-      surfaceVariant: Color(0xFFE8E8E8), // For stepper/quantity background
+      surfaceContainerHighest: Color(0xFFE8E8E8), // For stepper/quantity background
       onPrimary: AppColors.white,
       onSecondary: AppColors.white,
-      onBackground: AppColors.textPrimaryDark,
       onSurface: AppColors.textPrimaryDark,
       onSurfaceVariant: AppColors.textPrimaryDark,
       onError: AppColors.white,
@@ -54,9 +52,9 @@ class AppTheme {
     ),
     checkboxTheme: CheckboxThemeData(
       shape: const CircleBorder(),
-      checkColor: MaterialStateProperty.all(AppColors.white),
-      fillColor: MaterialStateProperty.resolveWith((states) {
-        if (states.contains(MaterialState.selected)) {
+      checkColor: WidgetStateProperty.all(AppColors.white),
+      fillColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
           return AppColors.primary;
         }
         return Colors.grey.shade300;
@@ -75,12 +73,10 @@ class AppTheme {
       primary: AppColors.primary,
       secondary: AppColors.primary,
       error: AppColors.error,
-      background: AppColors.backgroundDark,
       surface: AppColors.surfaceDark,
-      surfaceVariant: Color(0xFF3D3E42), // For stepper background
+      surfaceContainerHighest: Color(0xFF3D3E42), // For stepper background
       onPrimary: AppColors.white,
       onSecondary: AppColors.white,
-      onBackground: AppColors.textPrimaryLight,
       onSurface: AppColors.textPrimaryLight,
       onSurfaceVariant: AppColors.textPrimaryLight,
       onError: AppColors.white,
@@ -112,9 +108,9 @@ class AppTheme {
     ),
     checkboxTheme: CheckboxThemeData(
       shape: const CircleBorder(),
-      checkColor: MaterialStateProperty.all(AppColors.white),
-      fillColor: MaterialStateProperty.resolveWith((states) {
-        if (states.contains(MaterialState.selected)) {
+      checkColor: WidgetStateProperty.all(AppColors.white),
+      fillColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
           return AppColors.primary;
         }
         return Colors.grey.shade600;

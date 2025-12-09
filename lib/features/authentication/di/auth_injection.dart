@@ -82,7 +82,7 @@ void initAuthFeature() {
   if (!sl.isRegistered<AuthRepository>()) {
     sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(
       remoteDataSource: sl<AuthRemoteDataSource>(),
-      localDataSource: sl<AuthLocalDataSource>(), // Ensure this is registered!
+      localDataSource: sl<AuthLocalDataSource>(),
       networkInfo: sl<NetworkInfo>(),
       firebaseAuth: sl<FirebaseAuth>(),
     ));
@@ -93,7 +93,8 @@ void initAuthFeature() {
     sl.registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(
       firebaseAuth: sl<FirebaseAuth>(),
       googleSignIn: sl<GoogleSignIn>(),
-      facebookAuth: sl<FacebookAuth>(), firestore: sl(),
+      facebookAuth: sl<FacebookAuth>(), 
+      firestore: sl(),
     ));
   }
 }

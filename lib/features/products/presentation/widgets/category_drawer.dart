@@ -43,7 +43,7 @@ class CategoryDrawer extends StatelessWidget {
                 );
               },
             );
-          }).toList(),
+          }),
         ],
       ),
     );

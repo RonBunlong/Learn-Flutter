@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,7 +24,14 @@ class ProductListPage extends StatefulWidget {
 
 class _ProductListPageState extends State<ProductListPage> {
   int _selectedFilterIndex = 0;
-  final List<String> _filters = ['Trending', 'Best Sellers', 'Popular', 'New', 'Top Deals', 'Top Ranking'];
+  final List<String> _filters = [
+    'Trending',
+    'Best Sellers',
+    'Popular',
+    'New',
+    'Top Deals',
+    'Top Ranking'
+  ];
   final TextEditingController _searchController = TextEditingController();
   Timer? _debounce;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -44,9 +50,6 @@ class _ProductListPageState extends State<ProductListPage> {
     _debounce?.cancel();
     super.dispose();
   }
-  
-  
-
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +80,6 @@ class _ProductListPageState extends State<ProductListPage> {
           }
 
           return Scaffold(
-            // CORRECTED: Assign the key and the new drawer to the Scaffold.
             key: _scaffoldKey,
             drawer: state is ProductLoaded
                 ? CategoryDrawer(categories: state.categories)
@@ -86,32 +88,34 @@ class _ProductListPageState extends State<ProductListPage> {
               child: CustomScrollView(
                 slivers: [
                   SliverAppBar(
-                    backgroundColor: colorScheme.background,
+                    backgroundColor: colorScheme.surface,
                     elevation: 0,
                     centerTitle: true,
                     title: Text(
                       l10n.appName,
                       style: textTheme.headlineMedium
-                          ?.copyWith(color: colorScheme.onBackground),
+                          ?.copyWith(color: colorScheme.onSurface),
                     ),
                     leading: IconButton(
                       icon: Icon(Icons.grid_view_outlined,
-                          color: colorScheme.onBackground),
-                      // CORRECTED: Open the drawer when the icon is tapped.
+                          color: colorScheme.onSurface),
                       onPressed: () => _scaffoldKey.currentState?.openDrawer(),
                     ),
                     actions: [
                       IconButton(
                         icon: Icon(Icons.shopping_bag_outlined,
-                            color: colorScheme.onBackground),
+                            color: colorScheme.onSurface),
                         onPressed: () => context.go(AppRoutes.cart),
                       ),
                       IconButton(
                         icon: Icon(Icons.person_outline,
-                            color: colorScheme.onBackground),
+                            color: colorScheme.onSurface),
                         onPressed: () => context.go(AppRoutes.profile),
                       ),
                     ],
+                  ),
+                  const SliverToBoxAdapter(
+                    child: SizedBox(height: AppDimensions.p16),
                   ),
                   SliverToBoxAdapter(
                     child: _buildSearchBar(context),
@@ -206,7 +210,7 @@ class _ProductListPageState extends State<ProductListPage> {
                 AppDimensions.verticalSpaceMedium,
                 ElevatedButton(
                   onPressed: () {},
-                  child:  Text(l10n.purchase),
+                  child: Text(l10n.purchase),
                 )
               ],
             ),
@@ -227,7 +231,7 @@ class _ProductListPageState extends State<ProductListPage> {
   }
 
   Widget _buildCategoryList(
-    BuildContext context, List<CategoryEntity> categories) {
+      BuildContext context, List<CategoryEntity> categories) {
     final l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -242,10 +246,10 @@ class _ProductListPageState extends State<ProductListPage> {
               ),
               Spacer(),
               TextButton(
-                onPressed: (){
-                  context.push('/all-categories');
-                }, 
-                child: Text(l10n.seeAll))
+                  onPressed: () {
+                    context.push('/all-categories');
+                  },
+                  child: Text(l10n.seeAll))
             ],
           ),
         ),
@@ -338,7 +342,6 @@ class _ProductListPageState extends State<ProductListPage> {
   }
 
   Widget _buildProductGrid(
-    
       ProductState state, int crossAxisCount, double childAspectRatio) {
     if (state is ProductLoading || state is ProductInitial) {
       return const SliverFillRemaining(

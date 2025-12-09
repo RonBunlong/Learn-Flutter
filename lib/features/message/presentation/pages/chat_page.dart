@@ -114,7 +114,7 @@ class _ChatViewState extends State<_ChatView> {
                     borderSide: BorderSide.none,
                   ),
                   filled: true,
-                  fillColor: theme.colorScheme.surfaceVariant.withOpacity(0.5),
+                  fillColor: theme.colorScheme.surfaceContainerHighest.withOpacity(0.5),
                   contentPadding: const EdgeInsets.symmetric(horizontal: AppDimensions.p16),
                 ),
                 onSubmitted: (_) => _sendMessage(),

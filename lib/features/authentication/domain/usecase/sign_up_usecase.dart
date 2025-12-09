@@ -12,21 +12,24 @@ class SignUpUseCase implements UseCase<UserEntity, SignUpParams> {
 
   @override
   Future<Either<Failure, UserEntity>> call(SignUpParams params) async {
-    return await repository.signUpWithEmailAndPassword(params.username, params.email, params.password);
+    return await repository.signUpWithEmailAndPassword(params.username, params.email, params.password,
+    );
   }
 }
+
 
 class SignUpWithEmailAndPasswordUseCase implements UseCase<UserEntity, SignUpParams> {
   final AuthRepository repository;
 
-  /// Constructor requiring an [AuthRepository] instance.
   SignUpWithEmailAndPasswordUseCase(this.repository);
 
   @override
   Future<Either<Failure, UserEntity>> call(SignUpParams params) async {
-    return await repository.signInWithEmailAndPassword(params.email, params.password,);
+    return await repository.signUpWithEmailAndPassword(params.username, params.email, params.password,
+    );
   }
 }
+
 
 /// Use case for signing up a user with Google.
 class SignUpWithGoogleUseCase implements UseCase<UserEntity, NoParams> {
@@ -80,7 +83,6 @@ class SignUpParams extends Equatable {
   List<Object> get props => [username, email, password];
 }
 
-/// Parameters for [SignUpWithPhoneNumberUseCase].
 class SignUpPhoneParams extends Equatable {
   final String verificationId;
   final String smsCode;

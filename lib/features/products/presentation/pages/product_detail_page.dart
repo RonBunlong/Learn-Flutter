@@ -256,7 +256,7 @@ class _ProductDetailViewState extends State<_ProductDetailView> {
         Text(l10n.quantity, style: Theme.of(context).textTheme.titleLarge),
         Container(
           decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.5),
+            color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.5),
             borderRadius: BorderRadius.circular(AppDimensions.r24),
           ),
           child: Row(

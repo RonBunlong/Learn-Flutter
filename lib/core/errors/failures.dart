@@ -12,30 +12,30 @@ abstract class Failure extends Equatable {
 
 /// Failure representing a server-side error.
 class ServerFailure extends Failure {
-  const ServerFailure(String message) : super(message);
+  const ServerFailure(super.message);
 }
 
 /// Failure representing a caching-related error.
 class CacheFailure extends Failure {
-  const CacheFailure(String message) : super(message);
+  const CacheFailure(super.message);
 }
 
 /// Failure representing an authentication-related error.
 class AuthFailure extends Failure {
-  const AuthFailure(String message) : super(message);
+  const AuthFailure(super.message);
 }
 
 /// Failure representing a lack of internet connection.
 class NoInternetFailure extends Failure {
-  const NoInternetFailure(String message) : super(message);
+  const NoInternetFailure(super.message);
 }
 
 /// Failure representing invalid input provided by the user.
 class InvalidInputFailure extends Failure {
-  const InvalidInputFailure(String message) : super(message);
+  const InvalidInputFailure(super.message);
 }
 
 /// Failure representing an unexpected or unknown error.
 class UnknownFailure extends Failure {
-  const UnknownFailure(String message) : super(message);
+  const UnknownFailure(super.message);
 }

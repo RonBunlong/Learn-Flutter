@@ -59,7 +59,7 @@ class CheckoutRepositoryImpl implements CheckoutRepository {
         shippingCost: shippingCost,
         total: total,
         status: 'processing',
-        createdAt: DateTime.now(),
+        createdAt: DateTime.now(), paymentMethod: '', isPaid: false,
       );
 
       final createdOrder = await orderRemoteDataSource.createOrder(orderModel);

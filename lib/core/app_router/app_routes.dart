@@ -31,7 +31,7 @@ class AppRoutes {
   static const String viewProfilePicture = '/view-profile-picture';
   static const String onboarding = '/onboarding';
   static const String search = '/search';
-  static const String supportChat = '/search';
+  static const String supportChat = '/support-chart';
 
   // Helpers (optional but useful)
   static String productDetailWithId(String id) => '$productDetail/$id';
